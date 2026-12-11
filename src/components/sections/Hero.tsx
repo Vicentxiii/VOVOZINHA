@@ -47,7 +47,8 @@ export function Hero() {
             {hero.eyebrow}
           </p>
 
-          <h1 className="font-display text-creme mt-6 text-[2.75rem] leading-[1.04] text-balance [animation-delay:140ms] sm:text-6xl lg:text-7xl">
+          {/* Sem fade-up: o H1 e o LCP, precisa pintar no primeiro paint. */}
+          <h1 className="font-display text-creme mt-6 text-[2.75rem] leading-[1.04] text-balance sm:text-6xl lg:text-7xl">
             {hero.title.map((line) => (
               <span key={line} className="block">
                 {line}

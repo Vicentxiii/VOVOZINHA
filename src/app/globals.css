@@ -412,6 +412,13 @@
     scroll-behavior: auto !important;
   }
 
+  /* H1 (LCP) aparece direto, sem estado invisível nem animação. */
+  #top h1 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .reveal,
   .reveal-scale,
   .parallax,

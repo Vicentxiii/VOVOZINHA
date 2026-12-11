@@ -1,27 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Kaushan_Script, Manrope } from "next/font/google";
+import { Kaushan_Script, Manrope } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileBar } from "@/components/layout/MobileBar";
-import { fontManuscrita } from "@/app/fonts";
+import { fontDisplay, fontManuscrita } from "@/app/fonts";
 import { SITE_URL, siteConfig } from "@/lib/site";
 
 import "./globals.css";
 
+// Corpo e manuscrita de reserva nao disputam banda com a fonte do H1.
 const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
+  preload: false,
   variable: "--font-manrope",
   fallback: ["system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
-});
-
-const dmSerif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-dm-serif",
-  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 const description = siteConfig.seo.description;
@@ -92,6 +86,7 @@ const kaushan = Kaushan_Script({
   subsets: ["latin"],
   weight: "400",
   display: "swap",
+  preload: false,
   variable: "--font-script",
 });
 
@@ -133,7 +128,7 @@ export default function RootLayout(props: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.locale}
-      className={`${manrope.variable} ${dmSerif.variable} ${kaushan.variable} ${fontManuscrita.variable}`}
+      className={`${manrope.variable} ${fontDisplay.variable} ${kaushan.variable} ${fontManuscrita.variable}`}
       data-scroll-behavior="smooth"
     >
       <body className="bg-canvas text-ink antialiased">
