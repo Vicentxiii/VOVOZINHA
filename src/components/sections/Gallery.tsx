@@ -8,6 +8,13 @@ import { cn } from "@/lib/utils";
  * Galeria editorial assimetrica: uma grande, uma vertical e duas menores.
  * Sem grid generico 3x3.
  */
+/** Largura real de cada item: o primeiro ocupa a grade inteira, os demais metade. */
+function sizesFor(layoutClass: string): string {
+  if (layoutClass.includes("sm:col-span-4")) return "100vw";
+  if (layoutClass.includes("sm:row-span-4")) return "(max-width: 640px) 100vw, 50vw";
+  return "50vw";
+}
+
 export function Gallery() {
   const order = ["order-1", "order-2", "order-4", "order-3"];
 
@@ -32,7 +39,7 @@ export function Gallery() {
             >
               <PhotoSlot
                 photo={item}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
+                sizes={sizesFor(item.layoutClass)}
                 className="size-full"
               />
             </div>

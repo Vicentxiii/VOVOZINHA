@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Icon } from "@/components/ui/Icon";
 import { manifesto } from "@/content/home";
+import { blurFor } from "@/lib/blur";
 
 /**
  * Onda que separa esta secao da faixa de categorias acima.
@@ -70,9 +71,14 @@ export function Manifesto() {
             <Image
               src={manifesto.photo.src ?? ""}
               alt={manifesto.photo.alt}
-              width={1400}
-              height={933}
+              width={800}
+              height={533}
               sizes="(max-width: 1024px) 100vw, 56vw"
+              quality={75}
+              loading="lazy"
+              decoding="async"
+              placeholder="blur"
+              blurDataURL={blurFor(manifesto.photo.src ?? "")}
               className="w-full select-none"
             />
 

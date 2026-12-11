@@ -44,7 +44,7 @@ export function Header() {
             scrolled ? "opacity-100" : "opacity-100 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]",
           )}
         >
-          <Logo preload height={56} />
+          <Logo height={56} />
         </a>
 
         <nav aria-label="Navegação principal" className="hidden items-center gap-9 lg:flex">

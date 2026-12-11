@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { blurFor } from "@/lib/blur";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 
@@ -34,10 +35,15 @@ export function RatingProof({
           {/* Marca da fonte da nota */}
           <Image
             src="/google-logo-icon-symbol-free-png.webp"
-            alt="Google"
-            width={1129}
-            height={350}
-            sizes="72px"
+            alt="Avaliação no Google"
+            width={96}
+            height={30}
+            sizes="64px"
+            quality={75}
+            loading="lazy"
+            decoding="async"
+            placeholder="blur"
+            blurDataURL={blurFor("/google-logo-icon-symbol-free-png.webp")}
             style={{ height: "20px", width: "auto" }}
             className="h-auto w-auto max-w-[76px] object-contain"
           />

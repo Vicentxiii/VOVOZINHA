@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { experience } from "@/content/home";
+import { blurFor } from "@/lib/blur";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,8 +15,7 @@ import { cn } from "@/lib/utils";
  *
  * Sem biblioteca de carrossel. A foto de cada item fica empilhada na mesma
  * posição e só a opacidade muda, o que produz a transposição cruzada sem
- * reposicionar nada. A primeira imagem entra com preload por ser a que
- * aparece já no carregamento.
+ * reposicionar nada. Todas as fotos entram lazy: a secao fica abaixo da dobra.
  */
 export function Experience() {
   const [active, setActive] = useState(0);
@@ -54,8 +54,12 @@ export function Experience() {
                   src={pillar.photo.src ?? ""}
                   alt={pillar.photo.alt}
                   fill
-                  priority={index === 0}
                   sizes="(max-width: 1024px) 100vw, 55vw"
+                  quality={75}
+                  loading="lazy"
+                  decoding="async"
+                  placeholder="blur"
+                  blurDataURL={blurFor(pillar.photo.src ?? "")}
                   className="object-cover"
                 />
                 <span

@@ -109,7 +109,7 @@ export const manifesto = {
   note: "É tudo feito com muito carinho! ♡",
   photo: {
     src: "/images/vovozinha-manifesto.webp",
-    alt: "Ilustração da Vovóznha olhando para o lado, com uma garrafa de leite e um pão em forma de rosca na mão",
+    alt: "Ilustração da Vovozinha olhando para o lado, com uma garrafa de leite e um pão em forma de rosca na mão",
     label: "Vovóznha",
   } satisfies Photo,
 } as const;

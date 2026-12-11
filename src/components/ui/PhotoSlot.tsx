@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { blurFor } from "@/lib/blur";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 import type { Photo } from "@/types";
@@ -8,14 +9,11 @@ type PhotoSlotProps = {
   photo: Photo;
   /** Proporcao/posicao no grid. Ex.: "aspect-[4/3] sm:col-span-2". */
   className?: string;
-  /** Precarrega a imagem quando ela esta no topo da pagina. */
-  preload?: boolean;
   sizes?: string;
   /** Contraste do marcador quando a section e escura. */
   tone?: "light" | "dark";
   /** Textura sutil por cima da imagem. */
   textured?: boolean;
-  priority?: boolean;
 };
 
 /**
@@ -28,13 +26,12 @@ type PhotoSlotProps = {
 export function PhotoSlot({
   photo,
   className,
-  preload = false,
   sizes = "(max-width: 640px) 100vw, 50vw",
   tone = "light",
   textured = true,
-  priority = false,
 }: PhotoSlotProps) {
   const dark = tone === "dark";
+  const blurDataURL = photo.src ? blurFor(photo.src) : undefined;
 
   return (
     <div className={cn("relative overflow-hidden", className)}>
@@ -45,8 +42,10 @@ export function PhotoSlot({
             alt={photo.alt}
             fill
             sizes={sizes}
-            {...(priority || preload ? { priority: true } : {})}
-            {...(preload ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+            quality={75}
+            loading="lazy"
+            decoding="async"
+            {...(blurDataURL ? { placeholder: "blur" as const, blurDataURL } : {})}
             className="object-cover"
           />
           {textured ? (

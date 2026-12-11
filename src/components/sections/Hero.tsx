@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Icon } from "@/components/ui/Icon";
 import { hero } from "@/content/home";
+import { blurFor } from "@/lib/blur";
 
 /**
  * Hero em tela cheia sobre a fotografia da Vovóznha.
@@ -23,9 +24,14 @@ export function Hero() {
         src={hero.photo.src ?? "/images/hero.webp"}
         alt={hero.photo.alt}
         fill
-        priority
         sizes="100vw"
-        quality={90}
+        quality={80}
+        /* Next 16: `priority` esta depreciado; eager + high priority marca o LCP. */
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        placeholder="blur"
+        blurDataURL={blurFor("/images/hero.webp")}
         className="absolute inset-0 -z-10 object-cover [object-position:77%_center] sm:[object-position:74%_center] md:object-center"
       />
       <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />

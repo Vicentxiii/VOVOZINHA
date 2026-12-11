@@ -5,11 +5,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   images: {
-    // O padrao do Next 16 e [75]. Valores fora da lista sao ajustados
-    // automaticamente, com aviso em dev.
-    qualities: [75, 90],
+    // Apenas qualidades usadas: 80 no hero, 75 no restante (70 reservado).
+    qualities: [70, 75, 80],
     formats: ["image/avif", "image/webp"],
-    // Adicione aqui os hosts de imagem remota que o site podera usar.
+    // Sem 3840: o maior candidato e 1600 (hero desktop).
+    deviceSizes: [640, 800, 1080, 1280, 1600],
+    // Menores que o menor deviceSize (640), para logo/icone/cards.
+    imageSizes: [96, 192, 320, 512],
     remotePatterns: [],
   },
 
