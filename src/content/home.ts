@@ -6,7 +6,7 @@ import type { ExperiencePillar, FlavorCategory, GoogleReview, Photo } from "@/ty
  */
 export const heroPhoto = {
   src: "/images/hero.webp",
-  alt: "A Vovóznha com uma bandeja de queijos artesanais dentro da loja da fábrica, com as prateleiras e a luz natural ao fundo",
+  alt: "A Vovozinha com uma bandeja de queijos artesanais dentro da loja da fábrica, com as prateleiras e a luz natural ao fundo",
   label: "Foto da Vovóznha com a bandeja de queijos",
 } satisfies Photo;
 

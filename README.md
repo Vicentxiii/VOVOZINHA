@@ -111,7 +111,7 @@ O `PhotoSlot` detecta o `src` sozinho e passa a renderizar com `next/image`. Par
 
 - Metadata global no `src/app/layout.tsx`, reaproveitada por `buildPageMetadata` em `src/lib/seo.ts`.
 - Dados estruturados `schema.org/Store` (endereco, horario, nota) embutidos no layout.
-- `NEXT_PUBLIC_SITE_URL` e obrigatorio: sem ele, `metadataBase`, o sitemap e o robots usam `http://localhost:3000`.
+- `NEXT_PUBLIC_SITE_URL` define a URL canonica: se ausente, `metadataBase`, sitemap, robots e Open Graph usam `https://laticiniovovozinha.com.br`.
 - A imagem de compartilhamento e gerada em `src/app/opengraph-image.tsx` — sem arquivo PNG para manter.
 
 ## Deploy na Vercel
@@ -122,7 +122,7 @@ O `PhotoSlot` detecta o `src` sozinho e passa a renderizar com `next/image`. Par
 
    | Variavel               | Valor                       |
    | ---------------------- | --------------------------- |
-   | `NEXT_PUBLIC_SITE_URL` | `https://seudominio.com.br` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://laticiniovovozinha.com.br` |
 
 4. Deploy. `vercel.json` nao e necessario: com `build` e `start` no `package.json`, a Vercel usa o preset Next.js.
 

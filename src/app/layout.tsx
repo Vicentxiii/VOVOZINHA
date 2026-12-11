@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { fontManuscrita } from "@/app/fonts";
-import { siteConfig } from "@/lib/site";
+import { SITE_URL, siteConfig } from "@/lib/site";
 
 import "./globals.css";
 
@@ -27,7 +27,7 @@ const dmSerif = DM_Serif_Display({
 const description = siteConfig.seo.description;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: siteConfig.seo.title,
     template: `%s | ${siteConfig.shortName}`,
@@ -40,20 +40,29 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   category: "food",
   alternates: {
-    canonical: "/",
+    canonical: `${SITE_URL}/`,
   },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
-    url: "/",
+    url: `${SITE_URL}/`,
     siteName: siteConfig.name,
     title: siteConfig.seo.title,
     description,
+    images: [
+      {
+        url: `${SITE_URL}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — queijos artesanais em Extrema, Minas Gerais`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.seo.title,
     description,
+    images: [`${SITE_URL}/opengraph-image`],
   },
   robots: {
     index: true,
@@ -91,9 +100,9 @@ const structuredData = {
   "@type": "Store",
   name: siteConfig.name,
   description,
-  url: siteConfig.url,
+  url: `${SITE_URL}/`,
   telephone: siteConfig.contact.phoneDisplay,
-  image: `${siteConfig.url}/opengraph-image`,
+  image: `${SITE_URL}/opengraph-image`,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",

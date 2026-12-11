@@ -6,12 +6,15 @@
  * Preços, produtos, certificações e depoimentos NÃO vivem aqui.
  */
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+/** URL publica de producao, sem barra final. Fonte unica para SEO e links absolutos. */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://laticiniovovozinha.com.br"
+).replace(/\/$/, "");
 
 export const siteConfig = {
   name: "Laticínio Vovozinha",
   shortName: "Vovozinha",
-  url: siteUrl,
+  url: SITE_URL,
   locale: "pt-BR",
   themeColor: "#263a27",
 
