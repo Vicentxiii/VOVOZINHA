@@ -91,22 +91,41 @@ export function Testimonials() {
         />
       </Container>
 
-      <div className="fade-x relative mt-14 overflow-hidden sm:mt-16">
-        <div className="animate-marquee-lento flex w-max hover:[animation-play-state:paused]">
-          {/* primeira passada: visivel e lida por leitores de tela */}
-          <ul className="flex shrink-0 gap-5 pr-5">
-            {googleReviews.map((review, index) => (
-              <ReviewCard key={review.author} review={review} index={index} />
-            ))}
-          </ul>
+      <div className="mt-14 grid gap-10 sm:mt-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12">
+        <div className="fade-x relative overflow-hidden">
+          <div className="animate-marquee-lento flex w-max hover:[animation-play-state:paused]">
+            {/* primeira passada: visivel e lida por leitores de tela */}
+            <ul className="flex shrink-0 gap-5 pr-5">
+              {googleReviews.map((review, index) => (
+                <ReviewCard key={review.author} review={review} index={index} />
+              ))}
+            </ul>
 
-          {/* segunda passada: cópia idêntica, invisível, só para fechar o laco */}
-          <ul className="flex shrink-0 gap-5 pr-5" aria-hidden="true">
-            {googleReviews.map((review, index) => (
-              <ReviewCard key={`dup-${review.author}`} review={review} index={index} />
-            ))}
-          </ul>
+            {/* segunda passada: cópia idêntica, invisível, só para fechar o laco */}
+            <ul className="flex shrink-0 gap-5 pr-5" aria-hidden="true">
+              {googleReviews.map((review, index) => (
+                <ReviewCard key={`dup-${review.author}`} review={review} index={index} />
+              ))}
+            </ul>
+          </div>
         </div>
+
+        <figure className="border-line bg-surface shadow-lift overflow-hidden rounded-2xl border">
+          <video
+            className="aspect-video w-full bg-carvao object-cover"
+            controls
+            muted
+            playsInline
+            preload="none"
+            aria-label="Vídeo de apresentação do Laticínio Vovozinha"
+          >
+            <source
+              src="/Video%20de%20apresenta%C3%A7%C3%A3o%20vovozinha.mp4"
+              type="video/mp4"
+            />
+            Seu navegador não suporta a reprodução deste vídeo.
+          </video>
+        </figure>
       </div>
 
       <Container size="wide">
