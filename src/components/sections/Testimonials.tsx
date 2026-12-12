@@ -1,3 +1,8 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
 import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -81,6 +86,8 @@ function ReviewCard({ review, index }: { review: GoogleReview; index: number }) 
  * prefers-reduced-motion o laco e desligado e vira rolagem horizontal.
  */
 export function Testimonials() {
+  const [videoStarted, setVideoStarted] = useState(false);
+
   return (
     <Section id="avaliacoes" tone="default">
       <Container size="wide">
@@ -110,21 +117,47 @@ export function Testimonials() {
           </div>
         </div>
 
-        <figure className="border-line bg-surface shadow-lift overflow-hidden rounded-2xl border">
-          <video
-            className="aspect-video w-full bg-carvao object-cover"
-            controls
-            muted
-            playsInline
-            preload="none"
-            aria-label="Vídeo de apresentação do Laticínio Vovozinha"
-          >
-            <source
-              src="/Video%20de%20apresenta%C3%A7%C3%A3o%20vovozinha.mp4"
-              type="video/mp4"
+        <figure className="shadow-lift relative aspect-video overflow-hidden rounded-2xl border border-ouro/70 bg-marinho">
+          {videoStarted ? (
+            <iframe
+              src="https://player.vimeo.com/video/1254730959?autoplay=1&muted=0&title=0&byline=0&portrait=0&badge=0&color=e3b04a&dnt=1&controls=1"
+              title="Vídeo de apresentação do Laticínio Vovozinha"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
             />
-            Seu navegador não suporta a reprodução deste vídeo.
-          </video>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setVideoStarted(true)}
+              className="group absolute inset-0 w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro"
+              aria-label="Reproduzir vídeo de apresentação do Laticínio Vovozinha"
+            >
+              <Image
+                src="/images/hero.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <span className="absolute inset-0 bg-marinho/55" aria-hidden="true" />
+              <span
+                className="absolute inset-x-0 bottom-0 h-1.5 bg-ouro"
+                aria-hidden="true"
+              />
+              <span className="absolute inset-0 grid place-items-center">
+                <span className="bg-ouro text-marinho grid size-18 place-items-center rounded-full shadow-[0_12px_40px_rgba(227,176,74,0.38)] transition-transform duration-300 group-hover:scale-105 sm:size-20">
+                  <span
+                    className="ml-1 block border-y-[12px] border-y-transparent border-l-[20px] border-l-marinho"
+                    aria-hidden="true"
+                  />
+                </span>
+              </span>
+              <span className="absolute bottom-6 left-6 text-[0.6875rem] font-semibold tracking-[0.18em] text-papel uppercase sm:bottom-8 sm:left-8">
+                Vídeo da Vovozinha
+              </span>
+            </button>
+          )}
         </figure>
       </div>
 

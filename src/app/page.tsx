@@ -6,7 +6,6 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { Flavors } from "@/components/sections/Flavors";
 import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
-import { Proof } from "@/components/sections/Proof";
 import { Manifesto } from "@/components/sections/Manifesto";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Visit } from "@/components/sections/Visit";
@@ -22,15 +21,14 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Testimonials />
       <Categories />
-      <Proof />
       <Experience />
       <Manifesto />
       <Flavors />
       <Family />
       <CheeseRoute />
       <Gallery />
-      <Testimonials />
       <FinalCta />
       <Visit />
     </>
