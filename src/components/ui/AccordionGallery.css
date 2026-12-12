@@ -56,9 +56,59 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 300ms ease;
   background:
     linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--ag-overlay) 82%, transparent) 100%),
     color-mix(in srgb, var(--ag-overlay) calc(var(--ag-dim, 0.35) * 100%), transparent);
+}
+
+.ag-panel:hover .ag-panel__overlay,
+.ag-panel:focus-visible .ag-panel__overlay {
+  opacity: 0;
+}
+
+.ag-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem 1rem 3.5rem;
+  background: rgba(13, 21, 38, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.ag-lightbox__frame {
+  position: relative;
+  width: min(92vw, 1180px);
+  height: min(78vh, 760px);
+}
+
+.ag-lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(244, 240, 230, 0.35);
+  border-radius: 999px;
+  background: #17233f;
+  color: #e3b04a;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ag-lightbox__label {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  color: #f4f0e6;
+  text-align: center;
+  font-weight: 600;
 }
 
 .ag-panel__label {

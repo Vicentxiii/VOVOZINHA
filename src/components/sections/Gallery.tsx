@@ -22,7 +22,7 @@ export function Gallery() {
             }))}
             defaultIndex={0}
             accentColor="#e3b04a"
-            overlayColor="#17233f"
+            overlayColor="#e3b04a"
             textColor="#f4f0e6"
             trigger="hover"
             height={460}

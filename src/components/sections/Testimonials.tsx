@@ -134,13 +134,13 @@ export function Testimonials() {
               aria-label="Reproduzir vídeo de apresentação do Laticínio Vovozinha"
             >
               <Image
-                src="/images/hero.webp"
-                alt=""
+                src="/images/video-vovozinha-thumbnail.jpg"
+                alt="Queijos sendo cortados em uma bancada"
                 fill
                 sizes="(min-width: 1024px) 38vw, 100vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              <span className="absolute inset-0 bg-marinho/55" aria-hidden="true" />
+              <span className="absolute inset-0 bg-marinho/35" aria-hidden="true" />
               <span
                 className="absolute inset-x-0 bottom-0 h-1.5 bg-ouro"
                 aria-hidden="true"
