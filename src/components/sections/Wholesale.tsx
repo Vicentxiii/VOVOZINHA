@@ -30,7 +30,7 @@ export function Wholesale() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <Section id="atacado" tone="wood" padding="lg">
+    <Section id="atacado" tone="dark" padding="lg">
       <Container size="wide">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
           <div>
