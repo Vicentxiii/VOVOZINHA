@@ -69,8 +69,11 @@ export default function AtacadoPage() {
         "@type": "Store",
         "@id": `${SITE_URL}/atacado#store`,
         name: siteConfig.name,
+        description:
+          "Atacado de queijos e laticínios para mercados em todo o Brasil.",
         url: `${SITE_URL}/atacado`,
-        telephone: siteConfig.contact.phoneDisplay,
+        telephone: siteConfig.contact.phoneE164,
+        image: `${SITE_URL}/opengraph-image`,
         address: {
           "@type": "PostalAddress",
           streetAddress: siteConfig.address.street,
@@ -87,10 +90,19 @@ export default function AtacadoPage() {
         },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
           opens: siteConfig.hours.opens,
           closes: siteConfig.hours.closes,
         },
+        sameAs: [siteConfig.contact.instagramUrl],
       },
       {
         "@type": "FAQPage",
@@ -100,6 +112,24 @@ export default function AtacadoPage() {
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
         })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/atacado#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Página inicial",
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Atacado",
+            item: `${SITE_URL}/atacado`,
+          },
+        ],
       },
     ],
   };

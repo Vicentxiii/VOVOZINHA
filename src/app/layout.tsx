@@ -81,7 +81,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/** Dados estruturados do estabelecimento (schema.org LocalBusiness). */
 const kaushan = Kaushan_Script({
   subsets: ["latin"],
   weight: "400",
@@ -89,75 +88,6 @@ const kaushan = Kaushan_Script({
   preload: false,
   variable: "--font-script",
 });
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Store",
-      "@id": `${SITE_URL}/#store`,
-      name: siteConfig.name,
-      description,
-      url: `${SITE_URL}/`,
-      telephone: siteConfig.contact.phoneDisplay,
-      image: `${SITE_URL}/opengraph-image`,
-      priceRange: "$$",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: siteConfig.address.street,
-        addressLocality: siteConfig.address.city,
-        addressRegion: siteConfig.address.state,
-        postalCode: siteConfig.address.zip,
-        addressCountry: siteConfig.address.countryCode,
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: siteConfig.rating.score,
-        reviewCount: siteConfig.rating.reviews,
-        bestRating: 5,
-      },
-      openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: siteConfig.hours.opens,
-        closes: siteConfig.hours.closes,
-      },
-      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-        `${siteConfig.name}, ${siteConfig.address.street}, ${siteConfig.address.city} - ${siteConfig.address.state}`,
-      )}`,
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Vocês vendem queijo no atacado?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Sim. O Laticínio Vovozinha atende varejo em Extrema-MG e fornece queijos e laticínios no atacado. Peça orçamento pelo WhatsApp (35) 99848-0114.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Fornecem para mercados fora de Minas?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Sim. O fornecimento no atacado atende mercados em todo o Brasil. Para confirmar atendimento, disponibilidade e condições, fale pelo WhatsApp (35) 99848-0114.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Como peço orçamento no atacado?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Solicite seu orçamento pelo WhatsApp (35) 99848-0114. Informe o tipo de estabelecimento, a região de entrega e os queijos ou laticínios de interesse.",
-          },
-        },
-      ],
-    },
-  ],
-};
 
 export default function RootLayout(props: LayoutProps<"/">) {
   return (
@@ -167,12 +97,6 @@ export default function RootLayout(props: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
     >
       <body className="bg-canvas text-ink antialiased">
-        <script
-          type="application/ld+json"
-          // Schema.org gerado no servidor a partir da configuracao central.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-
         <a
           href="#conteudo"
           className="focus:bg-mata focus:text-papel sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:h-auto focus:w-auto focus:rounded-full focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:[clip:auto]"

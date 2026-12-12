@@ -7,9 +7,7 @@
  */
 
 /** URL publica de producao, sem barra final. Fonte unica para SEO e links absolutos. */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://laticiniovovozinha.com.br"
-).replace(/\/$/, "");
+export const SITE_URL = "https://laticiniovovozinha.com.br";
 
 export const siteConfig = {
   name: "Laticínio Vovozinha",
@@ -53,6 +51,8 @@ export const siteConfig = {
     /** Formato E.164, usado em tel: e wa.me. */
     phoneE164: "+5535998480114",
     whatsappNumber: "5535998480114",
+    instagram: "@laticiniovovozinha",
+    instagramUrl: "https://www.instagram.com/laticiniovovozinha/",
   },
 
   hours: {

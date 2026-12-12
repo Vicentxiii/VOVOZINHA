@@ -61,8 +61,11 @@ export default function VisitePage() {
         "@type": "Store",
         "@id": `${SITE_URL}/visite#store`,
         name: siteConfig.name,
-        url: `${SITE_URL}/`,
-        telephone: siteConfig.contact.phoneDisplay,
+        description:
+          "Loja de laticínios em Extrema-MG, com varejo na loja.",
+        url: `${SITE_URL}/visite`,
+        telephone: siteConfig.contact.phoneE164,
+        image: `${SITE_URL}/opengraph-image`,
         address: {
           "@type": "PostalAddress",
           streetAddress: siteConfig.address.street,
@@ -79,10 +82,19 @@ export default function VisitePage() {
         },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
           opens: siteConfig.hours.opens,
           closes: siteConfig.hours.closes,
         },
+        sameAs: [siteConfig.contact.instagramUrl],
         hasMap: mapsLinks.place,
       },
       {
@@ -93,6 +105,24 @@ export default function VisitePage() {
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
         })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/visite#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Página inicial",
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Visite-nos",
+            item: `${SITE_URL}/visite`,
+          },
+        ],
       },
     ],
   };
