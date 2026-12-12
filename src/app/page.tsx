@@ -9,6 +9,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Manifesto } from "@/components/sections/Manifesto";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Visit } from "@/components/sections/Visit";
+import { Wholesale } from "@/components/sections/Wholesale";
 
 /**
  * Jornada da landing, na ordem do briefing:
@@ -23,6 +24,7 @@ export default function Home() {
       <Hero />
       <Categories />
       <Testimonials />
+      <Wholesale />
       <Experience />
       <Manifesto />
       <Flavors />

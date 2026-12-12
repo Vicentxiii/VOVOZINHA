@@ -19,12 +19,15 @@ export const siteConfig = {
   themeColor: "#263a27",
 
   seo: {
-    title: "Laticínio Vovozinha | Queijos Artesanais em Extrema MG",
+    title: "Queijo de Minas em Extrema-MG | Laticínio Vovozinha",
     description:
-      "Conheça o Laticínio Vovozinha em Extrema, Minas Gerais. Queijos artesanais, tradição familiar e uma experiência rural com o verdadeiro sabor de Minas.",
+      "Queijos e laticínios em Extrema-MG no varejo e atacado de queijos para mercados em todo o Brasil. Loja aberta todos os dias das 08h às 18h.",
     keywords: [
       "laticínio em Extrema",
       "queijo artesanal Extrema",
+      "queijo no atacado",
+      "atacado de queijos para mercados",
+      "fornecedor de laticínios Brasil",
       "queijos de Minas",
       "doces tradicionais Extrema",
       "produtos regionais Extrema",
@@ -70,11 +73,11 @@ export const siteConfig = {
   },
 
   nav: [
-    { label: "Início", href: "#top" },
-    { label: "Produtos", href: "#sabores" },
-    { label: "Nossa História", href: "#historia" },
-    { label: "Visite-nos", href: "#visite" },
-    { label: "Contato", href: "#contato" },
+    { label: "Início", href: "/" },
+    { label: "Produtos", href: "/#sabores" },
+    { label: "Atacado", href: "/atacado" },
+    { label: "Visite-nos", href: "/visite" },
+    { label: "Contato", href: "/#contato" },
   ],
 
   cta: {

@@ -92,36 +92,71 @@ const kaushan = Kaushan_Script({
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Store",
-  name: siteConfig.name,
-  description,
-  url: `${SITE_URL}/`,
-  telephone: siteConfig.contact.phoneDisplay,
-  image: `${SITE_URL}/opengraph-image`,
-  priceRange: "$$",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: siteConfig.address.street,
-    addressLocality: siteConfig.address.city,
-    addressRegion: siteConfig.address.state,
-    postalCode: siteConfig.address.zip,
-    addressCountry: siteConfig.address.countryCode,
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: siteConfig.rating.score,
-    reviewCount: siteConfig.rating.reviews,
-    bestRating: 5,
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: siteConfig.hours.opens,
-    closes: siteConfig.hours.closes,
-  },
-  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${siteConfig.name}, ${siteConfig.address.street}, ${siteConfig.address.city} - ${siteConfig.address.state}`,
-  )}`,
+  "@graph": [
+    {
+      "@type": "Store",
+      "@id": `${SITE_URL}/#store`,
+      name: siteConfig.name,
+      description,
+      url: `${SITE_URL}/`,
+      telephone: siteConfig.contact.phoneDisplay,
+      image: `${SITE_URL}/opengraph-image`,
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: siteConfig.address.street,
+        addressLocality: siteConfig.address.city,
+        addressRegion: siteConfig.address.state,
+        postalCode: siteConfig.address.zip,
+        addressCountry: siteConfig.address.countryCode,
+      },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: siteConfig.rating.score,
+        reviewCount: siteConfig.rating.reviews,
+        bestRating: 5,
+      },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: siteConfig.hours.opens,
+        closes: siteConfig.hours.closes,
+      },
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        `${siteConfig.name}, ${siteConfig.address.street}, ${siteConfig.address.city} - ${siteConfig.address.state}`,
+      )}`,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Vocês vendem queijo no atacado?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Sim. O Laticínio Vovozinha atende varejo em Extrema-MG e fornece queijos e laticínios no atacado. Peça orçamento pelo WhatsApp (35) 99848-0114.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Fornecem para mercados fora de Minas?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Sim. O fornecimento no atacado atende mercados em todo o Brasil. Para confirmar atendimento, disponibilidade e condições, fale pelo WhatsApp (35) 99848-0114.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Como peço orçamento no atacado?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Solicite seu orçamento pelo WhatsApp (35) 99848-0114. Informe o tipo de estabelecimento, a região de entrega e os queijos ou laticínios de interesse.",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export default function RootLayout(props: LayoutProps<"/">) {

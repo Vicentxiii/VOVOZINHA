@@ -11,10 +11,11 @@ export const heroPhoto = {
 } satisfies Photo;
 
 export const hero = {
-  eyebrow: "Da nossa casa para a sua",
-  title: ["O sabor que parece", "feito na casa da Vovó."],
-  description: "Queijos, laticínios e sabores da roça produzidos com carinho e tradição.",
-  primaryCta: { label: "Conheça nossos produtos", href: "#sabores" },
+  eyebrow: "Laticínio Vovozinha · Extrema-MG",
+  title: "Queijo de Minas em Extrema, direto do Laticínio Vovozinha",
+  description:
+    "Loja aberta todos os dias, das 08h às 18h, para você comprar laticínios em Extrema-MG — e atacado de queijos para mercados em todo o Brasil. Peça pelo WhatsApp.",
+  primaryCta: { label: "Pedir pelo WhatsApp", href: "https://wa.me/5535998480114" },
   secondaryCta: { label: "Como chegar", href: "#visite" },
   photo: heroPhoto,
   /** Mantido por compatibilidade com o registro de fotos do briefing. */
@@ -103,8 +104,8 @@ export const experience = {
  * Fica logo apos a secao "Mais que uma parada".
  */
 export const manifesto = {
-  title: ["Tem coisa que não se explica.", "Tem gosto que a gente", "reconhece."],
-  text: "A Vovózinha nasceu para representar aquilo que existe por trás de cada produto: cuidado, tradição e aquele sabor que lembra a cozinha de casa.",
+  title: ["O sabor que parece feito na casa da Vovó."],
+  text: "Na loja em Extrema-MG, aberta todos os dias das 08h às 18h, você encontra queijos e laticínios. Também fornecemos no atacado para mercados em todo o Brasil.",
   cta: { label: "Nossa história", href: "https://www.instagram.com/laticiniovovozinha/" },
   note: "É tudo feito com muito carinho! ♡",
   photo: {

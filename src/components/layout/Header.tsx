@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/layout/Logo";
@@ -18,6 +20,7 @@ import { siteConfig } from "@/lib/site";
  */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,8 +39,8 @@ export function Header() {
       )}
     >
       <Container size="wide" className="flex h-20 items-center justify-between gap-8">
-        <a
-          href="#top"
+        <Link
+          href="/"
           aria-label={`${siteConfig.name} — início`}
           className={cn(
             "shrink-0 rounded-xl transition-[opacity,filter] duration-500",
@@ -45,11 +48,16 @@ export function Header() {
           )}
         >
           <Logo height={56} />
-        </a>
+        </Link>
 
         <nav aria-label="Navegação principal" className="hidden items-center gap-9 lg:flex">
-          {siteConfig.nav.map((item, index) => {
-            const active = index === 0;
+          {siteConfig.nav.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : item.href.startsWith("/") && !item.href.includes("#")
+                  ? pathname === item.href
+                  : false;
             return (
               <a
                 key={item.label}

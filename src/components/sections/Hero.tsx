@@ -48,12 +48,8 @@ export function Hero() {
           </p>
 
           {/* Sem fade-up: o H1 e o LCP, precisa pintar no primeiro paint. */}
-          <h1 className="font-display text-creme mt-6 text-[2.75rem] leading-[1.04] text-balance sm:text-6xl lg:text-7xl">
-            {hero.title.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
+          <h1 className="font-display text-creme mt-6 text-[2.25rem] leading-[1.04] text-balance sm:text-5xl lg:text-6xl">
+            {hero.title}
           </h1>
 
           <p className="animate-fade-up text-papel/85 mt-6 max-w-lg text-base leading-relaxed [animation-delay:220ms] sm:text-lg">
@@ -63,9 +59,11 @@ export function Hero() {
           <div className="animate-fade-up mt-9 flex flex-col gap-3 [animation-delay:300ms] sm:flex-row sm:items-center sm:gap-4">
             <a
               href={hero.primaryCta.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-ouro text-veu hover:bg-ouro-claro inline-flex h-13 items-center justify-center gap-3 rounded-full px-7 text-[0.9375rem] font-semibold transition-colors duration-300"
             >
-              <Icon name="shop" className="size-5" />
+              <Icon name="whatsapp" className="size-5" />
               {hero.primaryCta.label}
               <Icon name="arrowRight" className="size-4.5" />
             </a>
@@ -78,6 +76,10 @@ export function Hero() {
               {hero.secondaryCta.label}
             </a>
           </div>
+
+          <p className="animate-fade-up text-papel/80 mt-5 text-sm [animation-delay:360ms]">
+            4,6 no Google · 1.975 avaliações
+          </p>
         </div>
       </Container>
     </section>
