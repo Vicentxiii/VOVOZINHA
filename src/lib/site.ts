@@ -17,9 +17,9 @@ export const siteConfig = {
   themeColor: "#263a27",
 
   seo: {
-    title: "Queijo de Minas em Extrema-MG | Laticínio Vovozinha",
+    title: "Loja da fábrica em Extrema-MG | Laticínio Vovozinha",
     description:
-      "Queijos e laticínios em Extrema-MG no varejo e atacado de queijos para mercados em todo o Brasil. Loja aberta todos os dias das 08h às 18h.",
+      "Loja da fábrica em Extrema-MG, aberta todos os dias das 08h às 18h para compra no varejo. Também fornece queijos e laticínios no atacado para mercados em todo o Brasil.",
     keywords: [
       "laticínio em Extrema",
       "queijo artesanal Extrema",

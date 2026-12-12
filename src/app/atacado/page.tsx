@@ -70,7 +70,7 @@ export default function AtacadoPage() {
         "@id": `${SITE_URL}/atacado#store`,
         name: siteConfig.name,
         description:
-          "Atacado de queijos e laticínios para mercados em todo o Brasil.",
+          "Loja da fábrica em Extrema-MG, aberta ao público para comprar queijos e laticínios no varejo. Também fornece queijo de Minas e laticínios no atacado para mercados em todo o Brasil.",
         url: `${SITE_URL}/atacado`,
         telephone: siteConfig.contact.phoneE164,
         image: `${SITE_URL}/opengraph-image`,
@@ -240,6 +240,13 @@ export default function AtacadoPage() {
               <div>
                 <p className="text-mata font-semibold">4,6 no Google · 1.975 avaliações</p>
                 <p className="text-ink-muted mt-2">Avaliações públicas no perfil do Google.</p>
+                <p className="text-ink-muted mt-3 max-w-xl">
+                  É cliente final? Você também é bem-vindo na{" "}
+                  <Link href="/visite" className="text-mata font-semibold underline underline-offset-4">
+                    nossa loja da fábrica em Extrema-MG
+                  </Link>
+                  , aberta todos os dias das 08h às 18h.
+                </p>
               </div>
               <a
                 href={wholesaleWhatsapp}

@@ -14,7 +14,7 @@ export const hero = {
   eyebrow: "Laticínio Vovozinha · Extrema-MG",
   title: "Queijo de Minas em Extrema, direto do Laticínio Vovozinha",
   description:
-    "Loja aberta todos os dias, das 08h às 18h, para você comprar laticínios em Extrema-MG — e atacado de queijos para mercados em todo o Brasil. Peça pelo WhatsApp.",
+    "Loja da fábrica aberta todos os dias, das 08h às 18h, pra você comprar queijos e laticínios em Extrema-MG. Também fornecemos no atacado para mercados em todo o Brasil.",
   primaryCta: { label: "Pedir pelo WhatsApp", href: "https://wa.me/5535998480114" },
   secondaryCta: { label: "Como chegar", href: "#visite" },
   photo: heroPhoto,
@@ -28,10 +28,9 @@ export const hero = {
  */
 export const categories = [
   { name: "Queijos", icon: "cheese", href: "#queijos" },
-  { name: "Leites", icon: "milk", href: "#sabores" },
   { name: "Doces", icon: "jar", href: "#doces" },
-  { name: "Laticínios", icon: "bowl", href: "#sabores" },
-  { name: "Produtos da Roça", icon: "leaf", href: "#regionais" },
+  { name: "Regionais", icon: "leaf", href: "#regionais" },
+  { name: "Quitandas", icon: "basket", href: "#quitandas" },
 ] as const;
 export const proof = {
   scoreLabel: "4,6",
@@ -105,7 +104,7 @@ export const experience = {
  */
 export const manifesto = {
   title: ["O sabor que parece feito na casa da Vovó."],
-  text: "Na loja em Extrema-MG, aberta todos os dias das 08h às 18h, você encontra queijos e laticínios. Também fornecemos no atacado para mercados em todo o Brasil.",
+  text: "Fabricamos nossos próprios queijos em Extrema-MG e recebemos você na loja da fábrica todos os dias, das 08h às 18h. Também fornecemos queijos e laticínios no atacado para mercados em todo o Brasil.",
   cta: { label: "Nossa história", href: "https://www.instagram.com/laticiniovovozinha/" },
   note: "É tudo feito com muito carinho! ♡",
   photo: {
@@ -127,7 +126,7 @@ export const flavors = {
     {
       id: "queijos",
       name: "Queijos",
-      description: "A especialidade da casa, com ampla variedade de tipos.",
+      description: "Venha conhecer os queijos fabricados em nossa loja da fábrica e escolher seu favorito no varejo.",
       photo: {
         src: "/images/loja-interior.webp",
         alt: "Corredor de vitrines refrigeradas com os queijos do Laticínio Vovozinha",
@@ -137,7 +136,7 @@ export const flavors = {
     {
       id: "doces",
       name: "Doces",
-      description: "Doces tradicionais, entre os favoritos das visitas.",
+      description: "Passe na loja e escolha doces tradicionais para levar para casa ou presentear.",
       photo: {
         src: "/images/doces-artesanais.webp",
         alt: "Potes de doce de leite artesanal do Laticínio Vovozinha expostos na prateleira",
@@ -146,8 +145,8 @@ export const flavors = {
     },
     {
       id: "regionais",
-      name: "Produtos regionais",
-      description: "Seleção de produtos da região para levar embora.",
+      name: "Regionais",
+      description: "Conheça os produtos regionais que tornam a visita à loja em Extrema ainda mais especial.",
       photo: {
         src: "/images/cachacas.webp",
         alt: "Garrafas de cachaça e bebidas regionais na prateleira do Laticínio Vovozinha",
@@ -157,7 +156,7 @@ export const flavors = {
     {
       id: "quitandas",
       name: "Quitandas",
-      description: "Para a mesa, para o café e para presentear.",
+      description: "Visite a loja e encontre quitandas para o café, a mesa e para levar com você.",
       photo: {
         src: "/images/salgadinhos.webp",
         alt: "Salgadinhos artesanais do Laticínio Vovozinha empilhados para venda",

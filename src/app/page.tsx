@@ -28,7 +28,7 @@ export default function Home() {
         "@id": `${SITE_URL}/#store`,
         name: siteConfig.name,
         description:
-          "Loja de laticínios em Extrema-MG, com varejo na loja e atacado de queijos e laticínios para mercados em todo o Brasil.",
+          "Loja da fábrica em Extrema-MG, aberta ao público para comprar queijos e laticínios no varejo. Também fornece queijo de Minas e laticínios no atacado para mercados em todo o Brasil.",
         url: SITE_URL,
         telephone: siteConfig.contact.phoneE164,
         image: `${SITE_URL}/opengraph-image`,
