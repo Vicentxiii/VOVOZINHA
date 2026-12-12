@@ -162,10 +162,19 @@ export function Testimonials() {
       </div>
 
       <Container size="wide">
-        <p className="text-ink-subtle mt-10 text-center text-xs">
-          Avaliações e notas conforme exibidas no perfil público do Laticínio&nbsp;Vovozinha no
-          Google.
-        </p>
+        <div className="mt-10 flex items-center justify-center gap-3 lg:justify-start">
+          <Image
+            src="/google-logo-icon-symbol-free-png.webp"
+            alt="Google"
+            width={72}
+            height={24}
+            sizes="72px"
+            className="h-6 w-auto object-contain"
+          />
+          <p className="text-ink-subtle text-xs leading-relaxed">
+            Avaliações e notas conforme exibidas no perfil público do Laticínio&nbsp;Vovozinha
+          </p>
+        </div>
       </Container>
     </Section>
   );

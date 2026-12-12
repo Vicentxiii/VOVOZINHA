@@ -21,8 +21,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Testimonials />
       <Categories />
+      <Testimonials />
       <Experience />
       <Manifesto />
       <Flavors />
