@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
@@ -85,6 +86,8 @@ function ReviewCard({ review, index }: { review: GoogleReview; index: number }) 
  * prefers-reduced-motion o laco e desligado e vira rolagem horizontal.
  */
 export function Testimonials() {
+  const [videoStarted, setVideoStarted] = useState(false);
+
   return (
     <Section id="avaliacoes" tone="default">
       <Container size="wide">
@@ -114,16 +117,41 @@ export function Testimonials() {
           </div>
         </div>
 
-        <figure className="shadow-lift relative aspect-video overflow-hidden rounded-2xl border border-ouro/70 bg-marinho">
-          <iframe
-            src="https://player.vimeo.com/video/1254794129?autoplay=0&muted=0&title=0&byline=0&portrait=0&badge=0&controls=1&pip=1&keyboard=1&dnt=1"
-            title="Vídeo de apresentação do Laticínio Vovozinha"
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full border-0"
-          />
+        <figure>
+          <div className="shadow-lift relative aspect-video overflow-hidden rounded-2xl border border-ouro/70 bg-marinho">
+            {videoStarted ? (
+              <iframe
+                src="https://player.vimeo.com/video/1254794129?autoplay=1&muted=0&title=0&byline=0&portrait=0&badge=0&controls=1&pip=1&keyboard=1&dnt=1"
+                title="Vídeo de apresentação do Laticínio Vovozinha"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setVideoStarted(true)}
+                className="group absolute inset-0 h-full w-full cursor-pointer"
+                aria-label="Reproduzir vídeo de apresentação do Laticínio Vovozinha"
+              >
+                <Image
+                  src="/images/video-vovozinha-thumbnail.jpg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <span className="absolute inset-0 bg-marinho/20 transition-colors group-hover:bg-marinho/10" />
+                <span className="absolute top-1/2 left-1/2 grid size-18 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-papel/80 bg-papel/95 text-marinho shadow-[0_12px_35px_rgba(13,21,38,0.35)] transition-transform duration-300 group-hover:scale-110">
+                  <Icon name="play" className="ml-1 size-7" />
+                </span>
+              </button>
+            )}
+          </div>
+          <figcaption className="text-ink mt-4 text-center text-base leading-relaxed sm:text-lg lg:text-left">
+            Em 2 minutinhos você entende por que somos pioneiros em queijos e laticínios em Extrema.
+          </figcaption>
         </figure>
       </div>
 

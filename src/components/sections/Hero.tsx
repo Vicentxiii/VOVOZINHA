@@ -77,9 +77,18 @@ export function Hero() {
             </a>
           </div>
 
-          <p className="animate-fade-up text-papel/80 mt-5 text-sm [animation-delay:360ms]">
-            4,6 no Google · 1.975 avaliações
-          </p>
+          <div className="animate-fade-up mt-5 flex items-center gap-2.5 [animation-delay:360ms]">
+            <span
+              className="text-estrela flex shrink-0 gap-0.5"
+              role="img"
+              aria-label="5 estrelas no Google"
+            >
+              {Array.from({ length: 5 }).map((_, index) => (
+                <Icon key={index} name="star" className="size-4" />
+              ))}
+            </span>
+            <p className="text-papel/80 text-sm">4,6 no Google · 1.975 avaliações</p>
+          </div>
         </div>
       </Container>
     </section>

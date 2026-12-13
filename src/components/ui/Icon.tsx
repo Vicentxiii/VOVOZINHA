@@ -77,6 +77,7 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   whatsapp: <path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1-4.2A8.5 8.5 0 1 1 20.5 12Z" />,
   star: <path d="m12 4 2.3 4.9 5.2.7-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.6l5.2-.7L12 4Z" />,
+  play: <path d="M8 5.5 18.5 12 8 18.5Z" />,
   arrowRight: (
     <>
       <path d="M4.5 12h15" />

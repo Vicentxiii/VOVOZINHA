@@ -12,6 +12,7 @@ export type IconName =
   | "phone"
   | "whatsapp"
   | "star"
+  | "play"
   | "arrowRight"
   | "arrowUpRight"
   | "check"
