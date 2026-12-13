@@ -17,7 +17,7 @@ export const siteConfig = {
   themeColor: "#263a27",
 
   seo: {
-    title: "Loja da fábrica em Extrema-MG | Laticínio Vovozinha",
+    title: "Queijos e Laticínios em Extrema-MG | Laticínio Vovozinha",
     description:
       "Loja da fábrica em Extrema-MG, aberta todos os dias das 08h às 18h para compra no varejo. Também fornece queijos e laticínios no atacado para mercados em todo o Brasil.",
     keywords: [

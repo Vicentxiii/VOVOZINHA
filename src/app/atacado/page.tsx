@@ -9,7 +9,7 @@ import { blurFor } from "@/lib/blur";
 import { SITE_URL, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Queijo de Minas no atacado para mercados",
+  title: "Queijos e Laticínios no atacado para mercados",
   description:
     "Atacado de queijos e laticínios para mercados em todo o Brasil. Conheça o fornecimento do Laticínio Vovozinha em Extrema-MG e solicite orçamento pelo WhatsApp.",
   alternates: { canonical: `${SITE_URL}/atacado` },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: `${SITE_URL}/atacado`,
     siteName: siteConfig.name,
-    title: "Queijo de Minas no atacado para mercados",
+    title: "Queijos e Laticínios no atacado para mercados",
     description:
       "Fornecimento de queijos e laticínios do Laticínio Vovozinha para mercados em todo o Brasil.",
     images: [

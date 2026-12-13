@@ -9,7 +9,7 @@ import { blurFor } from "@/lib/blur";
 import { contactLinks, mapsLinks, SITE_URL, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Loja da fábrica em Extrema-MG | Laticínio Vovozinha",
+  title: "Queijos e Laticínios em Extrema-MG | Laticínio Vovozinha",
   description:
     "Qualquer pessoa pode comprar na loja da fábrica do Laticínio Vovozinha em Extrema-MG, aberta todos os dias das 08h às 18h. Também fornecemos no atacado para mercados.",
   alternates: { canonical: `${SITE_URL}/visite` },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: `${SITE_URL}/visite`,
     siteName: siteConfig.name,
-    title: "Loja da fábrica em Extrema-MG | Laticínio Vovozinha",
+    title: "Queijos e Laticínios em Extrema-MG | Laticínio Vovozinha",
     description:
       "Loja aberta ao público para comprar queijos e laticínios no varejo em Extrema-MG.",
     images: [
