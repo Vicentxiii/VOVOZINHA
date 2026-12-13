@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Kaushan_Script, Manrope } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -114,6 +115,7 @@ export default function RootLayout(props: LayoutProps<"/">) {
         </div>
 
         <MobileBar />
+        <Analytics />
       </body>
     </html>
   );
