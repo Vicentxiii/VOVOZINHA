@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   images: {
-    // Apenas qualidades usadas: 80 no hero, 75 no restante (70 reservado).
-    qualities: [70, 75, 80],
+    // Qualidades usadas: 90 no hero, 75 no restante (70 reservado).
+    qualities: [70, 75, 80, 90],
     formats: ["image/avif", "image/webp"],
     // Sem 3840: o maior candidato e 1600 (hero desktop).
     deviceSizes: [640, 800, 1080, 1280, 1600],
