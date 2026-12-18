@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -36,7 +38,20 @@ export function Flavors() {
               />
               <div className="flex flex-1 flex-col gap-2 p-6">
                 <h3 className="font-display text-mata text-2xl tracking-tight">{category.name}</h3>
-                <p className="text-ink-muted text-sm leading-relaxed">{category.description}</p>
+                <p className="text-ink-muted text-sm leading-relaxed">
+                  {category.description}
+                  {"link" in category ? (
+                    <>
+                      {" "}
+                      <Link
+                        href={category.link.href}
+                        className="text-mata font-semibold underline underline-offset-4"
+                      >
+                        {category.link.label}
+                      </Link>
+                    </>
+                  ) : null}
+                </p>
               </div>
             </li>
           ))}

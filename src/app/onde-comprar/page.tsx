@@ -200,7 +200,18 @@ export default function OndeComprarPage() {
               <SectionHeader
                 eyebrow="Venda no local"
                 title="Queijos artesanais"
-                description="Escolha o queijo no balcão da loja e tire dúvidas sobre os sabores disponíveis no dia."
+                description={
+                  <>
+                    Escolha o queijo no balcão da loja e tire dúvidas sobre os sabores disponíveis
+                    no dia.{" "}
+                    <Link
+                      href="/queijos"
+                      className="text-mata font-semibold underline underline-offset-4"
+                    >
+                      Conheça os queijos fabricados na loja.
+                    </Link>
+                  </>
+                }
                 align="left"
               />
               <p className="text-ink-muted mt-6 leading-relaxed">

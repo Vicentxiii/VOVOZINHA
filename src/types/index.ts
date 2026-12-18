@@ -57,6 +57,7 @@ export interface FlavorCategory {
   id: string;
   name: string;
   description: string;
+  link?: CTA;
   photo: Photo;
 }
 

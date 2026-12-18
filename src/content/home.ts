@@ -55,7 +55,7 @@ export const homeFaqs = [
  * Cada item leva ao trecho correspondente da secao de Sabores.
  */
 export const categories = [
-  { name: "Queijos", icon: "cheese", href: "#queijos" },
+  { name: "Queijos", icon: "cheese", href: "/queijos" },
   { name: "Doces", icon: "jar", href: "#doces" },
   { name: "Regionais", icon: "leaf", href: "#regionais" },
   { name: "Quitandas", icon: "basket", href: "#quitandas" },
@@ -154,7 +154,9 @@ export const flavors = {
     {
       id: "queijos",
       name: "Queijos",
-      description: "Venha conhecer os queijos fabricados em nossa loja da fábrica e escolher seu favorito no varejo.",
+      description:
+        "Entre os queijos fabricados na loja estão Minas frescal, meia cura e parmesão capa preta.",
+      link: { label: "Veja a lista completa", href: "/queijos" },
       photo: {
         src: "/images/loja-interior.webp",
         alt: "Corredor de vitrines refrigeradas com os queijos do Laticínio Vovozinha",

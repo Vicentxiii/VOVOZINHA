@@ -75,6 +75,7 @@ export const siteConfig = {
   nav: [
     { label: "Início", href: "/" },
     { label: "Produtos", href: "/#sabores" },
+    { label: "Queijos", href: "/queijos" },
     { label: "Onde comprar", href: "/onde-comprar" },
     { label: "Atacado", href: "/atacado" },
     { label: "Visite-nos", href: "/visite" },
