@@ -5,6 +5,7 @@ O Laticínio Vovozinha é uma loja da fábrica em Extrema-MG, aberta ao público
 ## Páginas principais
 
 - [Página inicial](https://laticiniovovozinha.com.br/) — apresentação da loja e seus produtos, do varejo e do atacado.
+- [Onde comprar](https://laticiniovovozinha.com.br/onde-comprar) — onde comprar queijos em Extrema: loja da fábrica aberta ao público no varejo.
 - [Atacado](https://laticiniovovozinha.com.br/atacado) — informações para mercados interessados em queijos e laticínios no atacado.
 - [Visite-nos](https://laticiniovovozinha.com.br/visite) — endereço, horário e contato da loja em Extrema-MG.
 

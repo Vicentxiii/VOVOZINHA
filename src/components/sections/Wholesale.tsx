@@ -5,26 +5,9 @@ import { useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
+import { homeFaqs } from "@/content/home";
 import { cn } from "@/lib/utils";
 import { contactLinks, siteConfig } from "@/lib/site";
-
-const faqs = [
-  {
-    question: "Vocês vendem queijo no atacado?",
-    answer:
-      "Sim. O Laticínio Vovozinha atende varejo em Extrema-MG e fornece queijos e laticínios no atacado. Peça orçamento pelo WhatsApp (35) 99848-0114.",
-  },
-  {
-    question: "Fornecem para mercados fora de Minas?",
-    answer:
-      "Sim. O fornecimento no atacado atende mercados em todo o Brasil. Para confirmar atendimento, disponibilidade e condições, fale pelo WhatsApp (35) 99848-0114.",
-  },
-  {
-    question: "Como peço orçamento no atacado?",
-    answer:
-      "Solicite seu orçamento pelo WhatsApp (35) 99848-0114. Informe o tipo de estabelecimento, a região de entrega e os queijos ou laticínios de interesse.",
-  },
-] as const;
 
 export function Wholesale() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -47,7 +30,7 @@ export function Wholesale() {
                 <Icon name="basket" className="text-ouro size-6" />
                 <h3 className="mt-4 font-semibold">Quem pode comprar</h3>
                 <p className="mt-2 text-sm leading-relaxed text-papel/70">
-                  Mercados e estabelecimentos interessados em queijos e laticínios no atacado.
+                  Clientes finais são bem-vindos à loja da fábrica em Extrema-MG, aberta todos os dias, das 08h às 18h. Para compras no atacado, atendemos mercados e estabelecimentos revendedores.
                 </p>
               </div>
               <div className="border-papel/15 bg-papel/8 rounded-2xl border p-5">
@@ -71,9 +54,9 @@ export function Wholesale() {
           </div>
 
           <div className="border-papel/15 bg-papel/10 rounded-3xl border p-5 sm:p-7">
-            <h3 className="font-display text-papel text-2xl sm:text-3xl">Perguntas sobre o atacado</h3>
+            <h3 className="font-display text-papel text-2xl sm:text-3xl">Perguntas sobre a loja e o atacado</h3>
             <div className="mt-5 divide-y divide-papel/15">
-              {faqs.map((faq, index) => {
+              {homeFaqs.map((faq, index) => {
                 const open = openIndex === index;
                 return (
                   <div key={faq.question}>

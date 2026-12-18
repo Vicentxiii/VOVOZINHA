@@ -9,7 +9,7 @@ import { blurFor } from "@/lib/blur";
 import { contactLinks, mapsLinks, SITE_URL, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Queijos e Laticínios em Extrema-MG | Laticínio Vovozinha",
+  title: { absolute: "Visite a loja em Extrema-MG | Laticínio Vovozinha" },
   description:
     "Qualquer pessoa pode comprar na loja da fábrica do Laticínio Vovozinha em Extrema-MG, aberta todos os dias das 08h às 18h. Também fornecemos no atacado para mercados.",
   alternates: { canonical: `${SITE_URL}/visite` },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: `${SITE_URL}/visite`,
     siteName: siteConfig.name,
-    title: "Queijos e Laticínios em Extrema-MG | Laticínio Vovozinha",
+    title: "Visite a loja em Extrema-MG | Laticínio Vovozinha",
     description:
       "Loja aberta ao público para comprar queijos e laticínios no varejo em Extrema-MG.",
     images: [
@@ -147,7 +147,7 @@ export default function VisitePage() {
                 Loja em Extrema-MG
               </p>
               <h1 className="font-display mt-5 text-4xl leading-[1.06] text-balance sm:text-6xl lg:text-7xl">
-                Visite o Laticínio Vovozinha em Extrema-MG
+                Visite a loja do Laticínio Vovozinha em Extrema-MG
               </h1>
               <p className="mt-7 max-w-3xl text-base leading-relaxed text-papel/85 sm:text-lg">
                 Qualquer pessoa pode comprar na loja da fábrica do Laticínio Vovozinha, na Estrada Municipal Pedro Rosa da Silva, 51, Extrema — MG. Estamos abertos todos os dias das 08h às 18h. Para falar conosco, use o WhatsApp ou telefone (35) 99848-0114. Também atendemos mercados no atacado em todo o Brasil.

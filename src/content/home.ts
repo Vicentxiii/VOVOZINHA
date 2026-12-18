@@ -22,6 +22,34 @@ export const hero = {
   backgroundPhoto: heroPhoto,
 } as const;
 
+export const homeFaqs = [
+  {
+    question: "Posso comprar direto na loja, sem ser mercado?",
+    answer:
+      "Sim. A loja da fábrica em Extrema-MG é aberta ao público todos os dias, das 08h às 18h, para compras no varejo.",
+  },
+  {
+    question: "Onde fica e qual o horário?",
+    answer:
+      "Na Estrada Municipal Pedro Rosa da Silva, 51, Extrema — MG. A loja abre todos os dias, das 08h às 18h.",
+  },
+  {
+    question: "Vocês vendem queijo no atacado?",
+    answer:
+      "Sim. O Laticínio Vovozinha atende varejo em Extrema-MG e fornece queijos e laticínios no atacado. Peça orçamento pelo WhatsApp (35) 99848-0114.",
+  },
+  {
+    question: "Fornecem para mercados fora de Minas?",
+    answer:
+      "Sim. O fornecimento no atacado atende mercados em todo o Brasil. Para confirmar atendimento, disponibilidade e condições, fale pelo WhatsApp (35) 99848-0114.",
+  },
+  {
+    question: "Como peço orçamento no atacado?",
+    answer:
+      "Solicite seu orçamento pelo WhatsApp (35) 99848-0114. Informe o tipo de estabelecimento, a região de entrega e os queijos ou laticínios de interesse.",
+  },
+] as const;
+
 /**
  * Faixa de categorias logo abaixo do hero.
  * Cada item leva ao trecho correspondente da secao de Sabores.

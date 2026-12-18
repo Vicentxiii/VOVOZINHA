@@ -10,6 +10,7 @@ import { Manifesto } from "@/components/sections/Manifesto";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Visit } from "@/components/sections/Visit";
 import { Wholesale } from "@/components/sections/Wholesale";
+import { homeFaqs } from "@/content/home";
 import { SITE_URL, siteConfig } from "@/lib/site";
 
 /**
@@ -71,32 +72,11 @@ export default function Home() {
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Vocês vendem queijo no atacado?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Sim. O Laticínio Vovozinha atende varejo em Extrema-MG e fornece queijos e laticínios no atacado. Peça orçamento pelo WhatsApp (35) 99848-0114.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Fornecem para mercados fora de Minas?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Sim. O fornecimento no atacado atende mercados em todo o Brasil. Para confirmar atendimento, disponibilidade e condições, fale pelo WhatsApp (35) 99848-0114.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Como peço orçamento no atacado?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Solicite seu orçamento pelo WhatsApp (35) 99848-0114. Informe o tipo de estabelecimento, a região de entrega e os queijos ou laticínios de interesse.",
-            },
-          },
-        ],
+        mainEntity: homeFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
       },
     ],
   };
