@@ -151,7 +151,10 @@ export default function AtacadoPage() {
               Queijo de Minas no atacado para mercados em todo o Brasil
             </h1>
             <p className="mt-7 max-w-3xl text-base leading-relaxed text-papel/85 sm:text-lg">
-              O Laticínio Vovozinha fornece queijos e laticínios no atacado para mercados e revendedores em todo o Brasil. A loja fica em Extrema-MG. Para receber orçamento, fale pelo WhatsApp (35) 99848-0114 e informe a região de entrega e os itens de interesse.
+              O Laticínio Vovozinha fornece queijos e laticínios no atacado para mercados e revendedores em todo o Brasil. A loja fica em Extrema-MG. Para receber orçamento, fale pelo WhatsApp (35) 99848-0114 e informe a região de entrega e os itens de interesse.{" "}
+              <Link href="/visite" className="underline underline-offset-4">
+                Quer comprar no varejo? Nossa loja da fábrica em Extrema-MG é aberta ao público todos os dias, das 08h às 18h.
+              </Link>
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
