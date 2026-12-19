@@ -56,7 +56,7 @@ export const homeFaqs = [
  */
 export const categories = [
   { name: "Queijos", icon: "cheese", href: "/queijos" },
-  { name: "Doces", icon: "jar", href: "#doces" },
+  { name: "Doces", icon: "jar", href: "/doces-da-fazenda" },
   { name: "Regionais", icon: "leaf", href: "#regionais" },
   { name: "Quitandas", icon: "basket", href: "#quitandas" },
 ] as const;
@@ -167,6 +167,7 @@ export const flavors = {
       id: "doces",
       name: "Doces",
       description: "Passe na loja e escolha doces tradicionais para levar para casa ou presentear.",
+      link: { label: "Conheça os doces da fazenda", href: "/doces-da-fazenda" },
       photo: {
         src: "/images/doces-artesanais.webp",
         alt: "Potes de doce de leite artesanal do Laticínio Vovozinha expostos na prateleira",

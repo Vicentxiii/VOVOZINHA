@@ -209,6 +209,12 @@ export default function OndeComprarPage() {
                       className="text-mata font-semibold underline underline-offset-4"
                     >
                       Conheça os queijos fabricados na loja.
+                    </Link>{" "}
+                    <Link
+                      href="/doces-da-fazenda"
+                      className="text-mata font-semibold underline underline-offset-4"
+                    >
+                      Conheça os doces da fazenda.
                     </Link>
                   </>
                 }
