@@ -12,6 +12,7 @@ import { Visit } from "@/components/sections/Visit";
 import { Wholesale } from "@/components/sections/Wholesale";
 import { homeFaqs } from "@/content/home";
 import { SITE_URL, siteConfig } from "@/lib/site";
+import { buildStoreSchema } from "@/lib/seo";
 
 /**
  * Jornada da landing, na ordem do briefing:
@@ -24,45 +25,11 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Store",
-        "@id": `${SITE_URL}/#store`,
-        name: siteConfig.name,
+      buildStoreSchema({
+        id: `${SITE_URL}/#store`,
         description:
           "Loja da fábrica em Extrema-MG, aberta ao público para comprar queijos e laticínios no varejo. Também fornece queijo de Minas e laticínios no atacado para mercados em todo o Brasil.",
-        url: SITE_URL,
-        telephone: siteConfig.contact.phoneE164,
-        image: `${SITE_URL}/opengraph-image`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: siteConfig.address.street,
-          addressLocality: siteConfig.address.city,
-          addressRegion: siteConfig.address.state,
-          postalCode: siteConfig.address.zip,
-          addressCountry: siteConfig.address.countryCode,
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: siteConfig.rating.score,
-          reviewCount: siteConfig.rating.reviews,
-          bestRating: 5,
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
-          opens: siteConfig.hours.opens,
-          closes: siteConfig.hours.closes,
-        },
-        sameAs: [siteConfig.contact.instagramUrl],
-      },
+      }),
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,

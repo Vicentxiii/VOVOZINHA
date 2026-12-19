@@ -1,6 +1,54 @@
 import type { Metadata } from "next";
 
-import { siteConfig } from "@/lib/site";
+import { mapsLinks, SITE_URL, siteConfig } from "@/lib/site";
+
+export function buildStoreSchema({
+  id,
+  description,
+}: {
+  id: string;
+  description: string;
+}) {
+  return {
+    "@type": "Store",
+    "@id": id,
+    name: siteConfig.name,
+    description,
+    url: SITE_URL,
+    telephone: siteConfig.contact.phoneE164,
+    image: `${SITE_URL}/opengraph-image`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.address.street,
+      addressLocality: siteConfig.address.city,
+      addressRegion: siteConfig.address.state,
+      postalCode: siteConfig.address.zip,
+      addressCountry: siteConfig.address.countryCode,
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: siteConfig.rating.score,
+      reviewCount: siteConfig.rating.reviews,
+      bestRating: 5,
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: siteConfig.hours.opens,
+      closes: siteConfig.hours.closes,
+    },
+    sameAs: [siteConfig.contact.instagramUrl],
+    hasMap: mapsLinks.place,
+  };
+}
 
 /**
  * Blocos de metadata reutilizaveis.

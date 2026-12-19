@@ -7,9 +7,12 @@ import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { blurFor } from "@/lib/blur";
 import { contactLinks, mapsLinks, SITE_URL, siteConfig } from "@/lib/site";
+import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Onde comprar queijos em Extrema-MG | Laticínio Vovozinha",
+  title: {
+    absolute: "Onde comprar queijos em Extrema-MG | Laticínio Vovozinha",
+  },
   description:
     "Compre queijos artesanais, queijo Minas e laticínios no varejo na loja da fábrica em Extrema-MG. Veja endereço, horário e como chegar.",
   alternates: { canonical: `${SITE_URL}/onde-comprar` },
@@ -29,6 +32,13 @@ export const metadata: Metadata = {
         alt: "Onde comprar queijos em Extrema-MG",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Onde comprar queijos em Extrema-MG | Laticínio Vovozinha",
+    description:
+      "Queijos artesanais e laticínios em Extrema-MG, na loja da fábrica aberta todos os dias.",
+    images: [`${SITE_URL}/opengraph-image`],
   },
 };
 
@@ -57,38 +67,11 @@ export default function OndeComprarPage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Store",
-        "@id": `${SITE_URL}/onde-comprar#store`,
-        name: siteConfig.name,
+      buildStoreSchema({
+        id: `${SITE_URL}/onde-comprar#store`,
         description:
           "Loja da fábrica em Extrema-MG para comprar queijos artesanais e laticínios no varejo.",
-        url: `${SITE_URL}/onde-comprar`,
-        telephone: siteConfig.contact.phoneE164,
-        image: `${SITE_URL}/opengraph-image`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: siteConfig.address.street,
-          addressLocality: siteConfig.address.city,
-          addressRegion: siteConfig.address.state,
-          postalCode: siteConfig.address.zip,
-          addressCountry: siteConfig.address.countryCode,
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: 4.6,
-          reviewCount: 1975,
-          bestRating: 5,
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          opens: siteConfig.hours.opens,
-          closes: siteConfig.hours.closes,
-        },
-        sameAs: [siteConfig.contact.instagramUrl],
-        hasMap: mapsLinks.place,
-      },
+      }),
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/onde-comprar#faq`,
@@ -256,7 +239,7 @@ export default function OndeComprarPage() {
         <Container size="wide">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
             <div className="border-line bg-surface rounded-3xl border p-7 sm:p-9">
-              <p className="text-oliva text-xs font-semibold tracking-[0.16em] uppercase">
+              <p className="text-folha-forte text-xs font-semibold tracking-[0.16em] uppercase">
                 Comprar na loja
               </p>
               <h2 className="font-display text-mata mt-4 text-3xl sm:text-4xl">
@@ -318,7 +301,7 @@ export default function OndeComprarPage() {
         <Container size="wide">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div>
-              <p className="text-musgo text-xs font-semibold tracking-[0.16em] uppercase">
+              <p className="text-musgo-claro text-xs font-semibold tracking-[0.16em] uppercase">
                 Mercados e revendedores
               </p>
               <h2 className="font-display mt-4 text-4xl text-balance sm:text-5xl">

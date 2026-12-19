@@ -85,7 +85,7 @@ export function SectionHeader({
         <p
           className={cn(
             "flex items-center gap-3 text-[0.6875rem] font-semibold tracking-[0.2em] uppercase",
-            dark ? "text-musgo" : "text-oliva",
+            dark ? "text-musgo-claro" : "text-folha-forte",
           )}
         >
           <span aria-hidden="true" className="h-px w-8 bg-current opacity-50" />

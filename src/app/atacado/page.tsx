@@ -7,6 +7,7 @@ import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { blurFor } from "@/lib/blur";
 import { SITE_URL, siteConfig } from "@/lib/site";
+import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Queijos e Laticínios no atacado para mercados",
@@ -65,45 +66,11 @@ export default function AtacadoPage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Store",
-        "@id": `${SITE_URL}/atacado#store`,
-        name: siteConfig.name,
+      buildStoreSchema({
+        id: `${SITE_URL}/atacado#store`,
         description:
           "Loja da fábrica em Extrema-MG, aberta ao público para comprar queijos e laticínios no varejo. Também fornece queijo de Minas e laticínios no atacado para mercados em todo o Brasil.",
-        url: `${SITE_URL}/atacado`,
-        telephone: siteConfig.contact.phoneE164,
-        image: `${SITE_URL}/opengraph-image`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: siteConfig.address.street,
-          addressLocality: siteConfig.address.city,
-          addressRegion: siteConfig.address.state,
-          postalCode: siteConfig.address.zip,
-          addressCountry: siteConfig.address.countryCode,
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: 4.6,
-          reviewCount: 1975,
-          bestRating: 5,
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
-          opens: siteConfig.hours.opens,
-          closes: siteConfig.hours.closes,
-        },
-        sameAs: [siteConfig.contact.instagramUrl],
-      },
+      }),
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/atacado#faq`,

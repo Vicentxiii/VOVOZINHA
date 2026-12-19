@@ -7,6 +7,7 @@ import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { blurFor } from "@/lib/blur";
 import { contactLinks, mapsLinks, SITE_URL, siteConfig } from "@/lib/site";
+import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Visite a loja em Extrema-MG | Laticínio Vovozinha" },
@@ -62,46 +63,11 @@ export default function VisitePage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Store",
-        "@id": `${SITE_URL}/visite#store`,
-        name: siteConfig.name,
+      buildStoreSchema({
+        id: `${SITE_URL}/visite#store`,
         description:
           "Loja da fábrica em Extrema-MG, aberta ao público para comprar queijos e laticínios no varejo. O atacado para mercados é um atendimento adicional.",
-        url: `${SITE_URL}/visite`,
-        telephone: siteConfig.contact.phoneE164,
-        image: `${SITE_URL}/opengraph-image`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: siteConfig.address.street,
-          addressLocality: siteConfig.address.city,
-          addressRegion: siteConfig.address.state,
-          postalCode: siteConfig.address.zip,
-          addressCountry: siteConfig.address.countryCode,
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: 4.6,
-          reviewCount: 1975,
-          bestRating: 5,
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
-          opens: siteConfig.hours.opens,
-          closes: siteConfig.hours.closes,
-        },
-        sameAs: [siteConfig.contact.instagramUrl],
-        hasMap: mapsLinks.place,
-      },
+      }),
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/visite#faq`,

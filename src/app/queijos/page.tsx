@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { contactLinks, SITE_URL, siteConfig } from "@/lib/site";
+import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Queijos artesanais em Extrema-MG | Laticínio Vovozinha" },
@@ -110,6 +111,11 @@ const faqs = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
+    buildStoreSchema({
+      id: `${SITE_URL}/queijos#store`,
+      description:
+        "Loja da fábrica em Extrema-MG para comprar queijos artesanais e laticínios no varejo.",
+    }),
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/queijos#faq`,
@@ -129,6 +135,24 @@ const structuredData = {
         position: index + 1,
         name: cheese.name,
       })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${SITE_URL}/queijos#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Início",
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Queijos",
+          item: `${SITE_URL}/queijos`,
+        },
+      ],
     },
   ],
 };
@@ -156,6 +180,10 @@ export default function QueijosPage() {
               degustação no local. Mercados podem consultar o atendimento no{" "}
               <Link href="/atacado" className="underline underline-offset-4">
                 atacado
+              </Link>
+              . Conheça também os{" "}
+              <Link href="/doces-da-fazenda" className="underline underline-offset-4">
+                doces da fazenda
               </Link>
               .
             </p>

@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { contactLinks, SITE_URL, siteConfig } from "@/lib/site";
+import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Doces da fazenda em Extrema-MG | Laticínio Vovozinha" },
@@ -67,6 +68,11 @@ const faqs = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
+    buildStoreSchema({
+      id: `${SITE_URL}/doces-da-fazenda#store`,
+      description:
+        "Loja da fábrica em Extrema-MG para comprar doces, quitandas e outros produtos no varejo.",
+    }),
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/doces-da-fazenda#faq`,
@@ -86,6 +92,24 @@ const structuredData = {
         position: index + 1,
         name: sweet.name,
       })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${SITE_URL}/doces-da-fazenda#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Início",
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Doces da fazenda",
+          item: `${SITE_URL}/doces-da-fazenda`,
+        },
+      ],
     },
   ],
 };
@@ -114,7 +138,11 @@ export default function DocesDaFazendaPage() {
               <Link href="/atacado" className="underline underline-offset-4">
                 atacado
               </Link>{" "}
-              como um serviço adicional.
+              como um serviço adicional. Você também encontra{" "}
+              <Link href="/queijos" className="underline underline-offset-4">
+                queijos artesanais
+              </Link>
+              {" "}na loja da fábrica.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
