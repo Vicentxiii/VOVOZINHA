@@ -4,7 +4,13 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
-import { contactLinks, SITE_URL, siteConfig } from "@/lib/site";
+import {
+  contactLinks,
+  SOCIAL_IMAGE_SIZE,
+  SOCIAL_IMAGE_URL,
+  SITE_URL,
+  siteConfig,
+} from "@/lib/site";
 import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -22,9 +28,8 @@ export const metadata: Metadata = {
       "Loja da fábrica em Extrema-MG com Minas frescal, meia cura, parmesão capa preta e outros queijos fabricados no local, aberta todos os dias das 08h às 18h.",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
+        url: SOCIAL_IMAGE_URL,
+        ...SOCIAL_IMAGE_SIZE,
         alt: "Queijos fabricados na loja da fábrica do Laticínio Vovozinha em Extrema-MG",
       },
     ],
@@ -69,13 +74,11 @@ const cheeses = [
   },
   {
     name: "Prato/cobocó",
-    description:
-      "De textura macia e sabor suave, é uma opção comum em sanduíches e lanches.",
+    description: "De textura macia e sabor suave, é uma opção comum em sanduíches e lanches.",
   },
   {
     name: "Reino",
-    description:
-      "Queijo de textura firme e sabor marcante, servido em pedaços ou em receitas.",
+    description: "Queijo de textura firme e sabor marcante, servido em pedaços ou em receitas.",
   },
   {
     name: "Temperados/recheados",
@@ -175,7 +178,7 @@ export default function QueijosPage() {
             <h1 className="font-display mt-5 text-4xl leading-[1.06] text-balance sm:text-6xl lg:text-7xl">
               Queijos fabricados na loja da fábrica em Extrema-MG
             </h1>
-            <p className="mt-7 max-w-3xl text-base leading-relaxed text-papel/85 sm:text-lg">
+            <p className="text-papel/85 mt-7 max-w-3xl text-base leading-relaxed sm:text-lg">
               Qualquer pessoa pode comprar na loja da fábrica em Extrema-MG e aproveitar a
               degustação no local. Mercados podem consultar o atendimento no{" "}
               <Link href="/atacado" className="underline underline-offset-4">
@@ -230,7 +233,7 @@ export default function QueijosPage() {
       <Section tone="soft" padding="lg">
         <Container size="wide">
           <SectionHeader eyebrow="Perguntas frequentes" title="Sobre os queijos" align="left" />
-          <div className="mt-8 divide-y divide-line border-y border-line">
+          <div className="divide-line border-line mt-8 divide-y border-y">
             {faqs.map((faq) => (
               <details key={faq.question} className="group">
                 <summary className="text-mata flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-semibold">
@@ -239,7 +242,7 @@ export default function QueijosPage() {
                     +
                   </span>
                 </summary>
-                <p className="text-ink-muted pb-5 pr-8 leading-relaxed">{faq.answer}</p>
+                <p className="text-ink-muted pr-8 pb-5 leading-relaxed">{faq.answer}</p>
               </details>
             ))}
           </div>

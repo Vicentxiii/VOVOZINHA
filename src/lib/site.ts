@@ -8,6 +8,8 @@
 
 /** URL publica de producao, sem barra final. Fonte unica para SEO e links absolutos. */
 export const SITE_URL = "https://laticiniovovozinha.com.br";
+export const SOCIAL_IMAGE_URL = `${SITE_URL}/Logo%20vovozinha%20refeito.png`;
+export const SOCIAL_IMAGE_SIZE = { width: 1536, height: 1024 } as const;
 
 export const siteConfig = {
   name: "Laticínio Vovozinha",

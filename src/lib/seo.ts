@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
 
-import { mapsLinks, SITE_URL, siteConfig } from "@/lib/site";
+import { mapsLinks, SOCIAL_IMAGE_URL, SITE_URL, siteConfig } from "@/lib/site";
 
-export function buildStoreSchema({
-  id,
-  description,
-}: {
-  id: string;
-  description: string;
-}) {
+export function buildStoreSchema({ id, description }: { id: string; description: string }) {
   return {
     "@type": "Store",
     "@id": id,
@@ -16,7 +10,7 @@ export function buildStoreSchema({
     description,
     url: SITE_URL,
     telephone: siteConfig.contact.phoneE164,
-    image: `${SITE_URL}/opengraph-image`,
+    image: SOCIAL_IMAGE_URL,
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.street,
@@ -33,15 +27,7 @@ export function buildStoreSchema({
     },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       opens: siteConfig.hours.opens,
       closes: siteConfig.hours.closes,
     },

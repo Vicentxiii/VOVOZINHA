@@ -6,7 +6,14 @@ import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { blurFor } from "@/lib/blur";
-import { contactLinks, mapsLinks, SITE_URL, siteConfig } from "@/lib/site";
+import {
+  contactLinks,
+  mapsLinks,
+  SOCIAL_IMAGE_SIZE,
+  SOCIAL_IMAGE_URL,
+  SITE_URL,
+  siteConfig,
+} from "@/lib/site";
 import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -24,9 +31,8 @@ export const metadata: Metadata = {
       "Loja aberta ao público para comprar queijos e laticínios no varejo em Extrema-MG.",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
+        url: SOCIAL_IMAGE_URL,
+        ...SOCIAL_IMAGE_SIZE,
         alt: "Laticínio Vovozinha em Extrema-MG",
       },
     ],
@@ -49,8 +55,7 @@ const faqs = [
   },
   {
     question: "Como falo no WhatsApp?",
-    answer:
-      "Fale pelo WhatsApp ou telefone (35) 99848-0114.",
+    answer: "Fale pelo WhatsApp ou telefone (35) 99848-0114.",
   },
   {
     question: "Posso comprar direto na loja, sem ser mercado?",
@@ -115,8 +120,11 @@ export default function VisitePage() {
               <h1 className="font-display mt-5 text-4xl leading-[1.06] text-balance sm:text-6xl lg:text-7xl">
                 Visite a loja do Laticínio Vovozinha em Extrema-MG
               </h1>
-              <p className="mt-7 max-w-3xl text-base leading-relaxed text-papel/85 sm:text-lg">
-                Qualquer pessoa pode comprar na loja da fábrica do Laticínio Vovozinha, na Estrada Municipal Pedro Rosa da Silva, 51, Extrema — MG. Estamos abertos todos os dias das 08h às 18h. Para falar conosco, use o WhatsApp ou telefone (35) 99848-0114. Também atendemos mercados no atacado em todo o Brasil.
+              <p className="text-papel/85 mt-7 max-w-3xl text-base leading-relaxed sm:text-lg">
+                Qualquer pessoa pode comprar na loja da fábrica do Laticínio Vovozinha, na Estrada
+                Municipal Pedro Rosa da Silva, 51, Extrema — MG. Estamos abertos todos os dias das
+                08h às 18h. Para falar conosco, use o WhatsApp ou telefone (35) 99848-0114. Também
+                atendemos mercados no atacado em todo o Brasil.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -163,18 +171,25 @@ export default function VisitePage() {
               <h2 className="font-display text-mata text-3xl">Informações da loja</h2>
               <dl className="mt-7 space-y-6">
                 <div>
-                  <dt className="text-ink-subtle text-xs font-semibold tracking-[0.14em] uppercase">Endereço</dt>
+                  <dt className="text-ink-subtle text-xs font-semibold tracking-[0.14em] uppercase">
+                    Endereço
+                  </dt>
                   <dd className="text-ink mt-2 leading-relaxed">
-                    Estrada Municipal Pedro Rosa da Silva, 51<br />
+                    Estrada Municipal Pedro Rosa da Silva, 51
+                    <br />
                     Extrema — MG, CEP 37640-000
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-subtle text-xs font-semibold tracking-[0.14em] uppercase">Horário</dt>
+                  <dt className="text-ink-subtle text-xs font-semibold tracking-[0.14em] uppercase">
+                    Horário
+                  </dt>
                   <dd className="text-ink mt-2">{siteConfig.hours.label}</dd>
                 </div>
                 <div>
-                  <dt className="text-ink-subtle text-xs font-semibold tracking-[0.14em] uppercase">Contato</dt>
+                  <dt className="text-ink-subtle text-xs font-semibold tracking-[0.14em] uppercase">
+                    Contato
+                  </dt>
                   <dd className="mt-2">
                     <a className="text-mata font-semibold" href={contactLinks.phone}>
                       {siteConfig.contact.phoneDisplay}
@@ -182,7 +197,9 @@ export default function VisitePage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-subtle text-xs font-semibold tracking-[0.14em] uppercase">Instagram</dt>
+                  <dt className="text-ink-subtle text-xs font-semibold tracking-[0.14em] uppercase">
+                    Instagram
+                  </dt>
                   <dd className="mt-2">
                     <a
                       className="text-mata font-semibold"
@@ -209,11 +226,18 @@ export default function VisitePage() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-canvas-soft p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="bg-canvas-soft mt-10 flex flex-col gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-mata font-semibold">4,6 no Google · 1.975 avaliações</p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/" className="text-mata font-semibold underline underline-offset-4">Página inicial</Link>
-              <Link href="/atacado" className="text-mata font-semibold underline underline-offset-4">Atacado para mercados</Link>
+              <Link href="/" className="text-mata font-semibold underline underline-offset-4">
+                Página inicial
+              </Link>
+              <Link
+                href="/atacado"
+                className="text-mata font-semibold underline underline-offset-4"
+              >
+                Atacado para mercados
+              </Link>
             </div>
           </div>
         </Container>
@@ -221,19 +245,17 @@ export default function VisitePage() {
 
       <Section tone="soft" padding="lg">
         <Container size="wide">
-          <SectionHeader
-            eyebrow="Perguntas frequentes"
-            title="Visita à loja"
-            align="left"
-          />
-          <div className="mt-8 divide-y divide-line border-y border-line">
+          <SectionHeader eyebrow="Perguntas frequentes" title="Visita à loja" align="left" />
+          <div className="divide-line border-line mt-8 divide-y border-y">
             {faqs.map((faq) => (
               <details key={faq.question} className="group">
                 <summary className="text-mata flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-semibold">
                   {faq.question}
-                  <span className="text-oliva text-xl" aria-hidden="true">+</span>
+                  <span className="text-oliva text-xl" aria-hidden="true">
+                    +
+                  </span>
                 </summary>
-                <p className="text-ink-muted pb-5 pr-8 leading-relaxed">{faq.answer}</p>
+                <p className="text-ink-muted pr-8 pb-5 leading-relaxed">{faq.answer}</p>
               </details>
             ))}
           </div>

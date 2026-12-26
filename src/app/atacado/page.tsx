@@ -6,7 +6,7 @@ import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { blurFor } from "@/lib/blur";
-import { SITE_URL, siteConfig } from "@/lib/site";
+import { SOCIAL_IMAGE_SIZE, SOCIAL_IMAGE_URL, SITE_URL, siteConfig } from "@/lib/site";
 import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -24,9 +24,8 @@ export const metadata: Metadata = {
       "Fornecimento de queijos e laticínios do Laticínio Vovozinha para mercados em todo o Brasil.",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
+        url: SOCIAL_IMAGE_URL,
+        ...SOCIAL_IMAGE_SIZE,
         alt: "Queijo de Minas no atacado — Laticínio Vovozinha",
       },
     ],
@@ -117,10 +116,13 @@ export default function AtacadoPage() {
             <h1 className="font-display mt-5 text-4xl leading-[1.06] text-balance sm:text-6xl lg:text-7xl">
               Queijo de Minas no atacado para mercados em todo o Brasil
             </h1>
-            <p className="mt-7 max-w-3xl text-base leading-relaxed text-papel/85 sm:text-lg">
-              O Laticínio Vovozinha fornece queijos e laticínios no atacado para mercados e revendedores em todo o Brasil. A loja fica em Extrema-MG. Para receber orçamento, fale pelo WhatsApp (35) 99848-0114 e informe a região de entrega e os itens de interesse.{" "}
+            <p className="text-papel/85 mt-7 max-w-3xl text-base leading-relaxed sm:text-lg">
+              O Laticínio Vovozinha fornece queijos e laticínios no atacado para mercados e
+              revendedores em todo o Brasil. A loja fica em Extrema-MG. Para receber orçamento, fale
+              pelo WhatsApp (35) 99848-0114 e informe a região de entrega e os itens de interesse.{" "}
               <Link href="/visite" className="underline underline-offset-4">
-                Quer comprar no varejo? Nossa loja da fábrica em Extrema-MG é aberta ao público todos os dias, das 08h às 18h.
+                Quer comprar no varejo? Nossa loja da fábrica em Extrema-MG é aberta ao público
+                todos os dias, das 08h às 18h.
               </Link>
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -151,14 +153,16 @@ export default function AtacadoPage() {
               <Icon name="basket" className="text-folha size-7" />
               <h2 className="font-display text-mata mt-5 text-3xl">Para quem é</h2>
               <p className="text-ink-muted mt-4 leading-relaxed">
-                Mercados e estabelecimentos revendedores interessados em queijos e laticínios no atacado.
+                Mercados e estabelecimentos revendedores interessados em queijos e laticínios no
+                atacado.
               </p>
             </div>
             <div className="border-line bg-surface rounded-2xl border p-7">
               <Icon name="cheese" className="text-folha size-7" />
               <h2 className="font-display text-mata mt-5 text-3xl">O que fornecemos</h2>
               <p className="text-ink-muted mt-4 leading-relaxed">
-                Queijos e laticínios das categorias da loja: Queijos, Doces, Regionais e Quitandas. Os itens disponíveis são confirmados no orçamento.
+                Queijos e laticínios das categorias da loja: Queijos, Doces, Regionais e Quitandas.
+                Os itens disponíveis são confirmados no orçamento.
               </p>
             </div>
           </div>
@@ -212,7 +216,10 @@ export default function AtacadoPage() {
                 <p className="text-ink-muted mt-2">Avaliações públicas no perfil do Google.</p>
                 <p className="text-ink-muted mt-3 max-w-xl">
                   É cliente final? Você também é bem-vindo na{" "}
-                  <Link href="/visite" className="text-mata font-semibold underline underline-offset-4">
+                  <Link
+                    href="/visite"
+                    className="text-mata font-semibold underline underline-offset-4"
+                  >
                     nossa loja da fábrica em Extrema-MG
                   </Link>
                   , aberta todos os dias das 08h às 18h.
@@ -231,19 +238,17 @@ export default function AtacadoPage() {
           </div>
 
           <div className="mt-16">
-            <SectionHeader
-              eyebrow="Perguntas frequentes"
-              title="Atacado"
-              align="left"
-            />
-            <div className="mt-8 divide-y divide-line border-y border-line">
+            <SectionHeader eyebrow="Perguntas frequentes" title="Atacado" align="left" />
+            <div className="divide-line border-line mt-8 divide-y border-y">
               {faqs.map((faq) => (
                 <details key={faq.question} className="group">
                   <summary className="text-mata flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-semibold">
                     {faq.question}
-                    <span className="text-oliva text-xl" aria-hidden="true">+</span>
+                    <span className="text-oliva text-xl" aria-hidden="true">
+                      +
+                    </span>
                   </summary>
-                  <p className="text-ink-muted pb-5 pr-8 leading-relaxed">{faq.answer}</p>
+                  <p className="text-ink-muted pr-8 pb-5 leading-relaxed">{faq.answer}</p>
                 </details>
               ))}
             </div>
@@ -252,8 +257,12 @@ export default function AtacadoPage() {
           <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-ink-muted text-sm">Confira a loja ou solicite seu orçamento.</p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/" className="text-mata font-semibold underline underline-offset-4">Voltar à página inicial</Link>
-              <Link href="/visite" className="text-mata font-semibold underline underline-offset-4">Visitar a loja em Extrema-MG</Link>
+              <Link href="/" className="text-mata font-semibold underline underline-offset-4">
+                Voltar à página inicial
+              </Link>
+              <Link href="/visite" className="text-mata font-semibold underline underline-offset-4">
+                Visitar a loja em Extrema-MG
+              </Link>
             </div>
           </div>
         </Container>

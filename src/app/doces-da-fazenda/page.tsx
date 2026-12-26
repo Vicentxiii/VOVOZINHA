@@ -4,7 +4,13 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
-import { contactLinks, SITE_URL, siteConfig } from "@/lib/site";
+import {
+  contactLinks,
+  SOCIAL_IMAGE_SIZE,
+  SOCIAL_IMAGE_URL,
+  SITE_URL,
+  siteConfig,
+} from "@/lib/site";
 import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -22,9 +28,8 @@ export const metadata: Metadata = {
       "Loja da fábrica em Extrema-MG para comprar doces e quitandas no varejo, aberta todos os dias das 08h às 18h.",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
+        url: SOCIAL_IMAGE_URL,
+        ...SOCIAL_IMAGE_SIZE,
         alt: "Doces da fazenda na loja do Laticínio Vovozinha em Extrema-MG",
       },
     ],
@@ -141,8 +146,8 @@ export default function DocesDaFazendaPage() {
               como um serviço adicional. Você também encontra{" "}
               <Link href="/queijos" className="underline underline-offset-4">
                 queijos artesanais
-              </Link>
-              {" "}na loja da fábrica.
+              </Link>{" "}
+              na loja da fábrica.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a

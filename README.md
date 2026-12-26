@@ -37,7 +37,6 @@ src/
 │   ├── globals.css       # paleta, tokens, texturas, keyframes
 │   ├── sitemap.ts        # /sitemap.xml
 │   ├── robots.ts         # /robots.txt
-│   ├── opengraph-image.tsx  # imagem social gerada por codigo
 │   └── icon.tsx          # favicon gerado por codigo
 ├── components/
 │   ├── layout/           # Container, Section, Logo, Header, MobileNav, MobileBar, Footer
@@ -112,7 +111,7 @@ O `PhotoSlot` detecta o `src` sozinho e passa a renderizar com `next/image`. Par
 - Metadata global no `src/app/layout.tsx`, reaproveitada por `buildPageMetadata` em `src/lib/seo.ts`.
 - Dados estruturados `schema.org/Store` (endereco, horario, nota) embutidos no layout.
 - `NEXT_PUBLIC_SITE_URL` define a URL canonica: se ausente, `metadataBase`, sitemap, robots e Open Graph usam `https://laticiniovovozinha.com.br`.
-- A imagem de compartilhamento e gerada em `src/app/opengraph-image.tsx` — sem arquivo PNG para manter.
+- A imagem de compartilhamento usa `public/Logo vovozinha refeito.png`.
 
 ## Deploy na Vercel
 
@@ -120,8 +119,8 @@ O `PhotoSlot` detecta o `src` sozinho e passa a renderizar com `next/image`. Par
 2. Na Vercel: **Add New → Project** e importe o repositorio. O framework e detectado automaticamente.
 3. Ajuste as variaveis de ambiente:
 
-   | Variavel               | Valor                       |
-   | ---------------------- | --------------------------- |
+   | Variavel               | Valor                               |
+   | ---------------------- | ----------------------------------- |
    | `NEXT_PUBLIC_SITE_URL` | `https://laticiniovovozinha.com.br` |
 
 4. Deploy. `vercel.json` nao e necessario: com `build` e `start` no `package.json`, a Vercel usa o preset Next.js.

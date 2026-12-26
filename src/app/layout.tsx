@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { fontDisplay, fontManuscrita } from "@/app/fonts";
-import { SITE_URL, siteConfig } from "@/lib/site";
+import { SOCIAL_IMAGE_SIZE, SOCIAL_IMAGE_URL, SITE_URL, siteConfig } from "@/lib/site";
 
 import "./globals.css";
 
@@ -45,9 +45,8 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
+        url: SOCIAL_IMAGE_URL,
+        ...SOCIAL_IMAGE_SIZE,
         alt: `${siteConfig.name} — queijos artesanais em Extrema, Minas Gerais`,
       },
     ],
@@ -56,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.seo.title,
     description,
-    images: [`${SITE_URL}/opengraph-image`],
+    images: [SOCIAL_IMAGE_URL],
   },
   robots: {
     index: true,

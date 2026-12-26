@@ -6,7 +6,14 @@ import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Icon } from "@/components/ui/Icon";
 import { blurFor } from "@/lib/blur";
-import { contactLinks, mapsLinks, SITE_URL, siteConfig } from "@/lib/site";
+import {
+  contactLinks,
+  mapsLinks,
+  SOCIAL_IMAGE_SIZE,
+  SOCIAL_IMAGE_URL,
+  SITE_URL,
+  siteConfig,
+} from "@/lib/site";
 import { buildStoreSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -26,9 +33,8 @@ export const metadata: Metadata = {
       "Queijos artesanais e laticínios em Extrema-MG, na loja da fábrica aberta todos os dias.",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
+        url: SOCIAL_IMAGE_URL,
+        ...SOCIAL_IMAGE_SIZE,
         alt: "Onde comprar queijos em Extrema-MG",
       },
     ],
@@ -38,7 +44,7 @@ export const metadata: Metadata = {
     title: "Onde comprar queijos em Extrema-MG | Laticínio Vovozinha",
     description:
       "Queijos artesanais e laticínios em Extrema-MG, na loja da fábrica aberta todos os dias.",
-    images: [`${SITE_URL}/opengraph-image`],
+    images: [SOCIAL_IMAGE_URL],
   },
 };
 
